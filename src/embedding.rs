@@ -114,15 +114,16 @@ fn mean_pooling(
         for j in 0..seq_len {
             if attention_mask[[i, j]] == 1 {
                 let offset = (i * seq_len + j) * hidden_dim;
-                for d in 0..hidden_dim {
-                    sum[d] += hidden[offset + d];
+                let src = &hidden[offset..offset + hidden_dim];
+                for (s, &val) in sum.iter_mut().zip(src.iter()) {
+                    *s += val;
                 }
                 count += 1.0;
             }
         }
         if count > 0.0 {
-            for d in 0..hidden_dim {
-                sum[d] /= count;
+            for s in sum.iter_mut() {
+                *s /= count;
             }
         }
         result.push(sum);

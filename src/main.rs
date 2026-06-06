@@ -1,11 +1,11 @@
 mod embedding;
 
 use axum::{
-    Json, Router,
     extract::State,
     http::StatusCode,
     response::IntoResponse,
     routing::{get, post},
+    Json, Router,
 };
 use serde::{Deserialize, Serialize};
 use std::path::Path;
@@ -213,10 +213,10 @@ async fn create_embedding(
 async fn main() -> anyhow::Result<()> {
     tracing_subscriber::fmt::init();
 
-    let model_path = std::env::var("MODEL_PATH")
-        .unwrap_or_else(|_| "models/all-mpnet-base-v2".to_string());
-    let model_name = std::env::var("MODEL_NAME")
-        .unwrap_or_else(|_| "all-mpnet-base-v2".to_string());
+    let model_path =
+        std::env::var("MODEL_PATH").unwrap_or_else(|_| "models/all-mpnet-base-v2".to_string());
+    let model_name =
+        std::env::var("MODEL_NAME").unwrap_or_else(|_| "all-mpnet-base-v2".to_string());
 
     tracing::info!("Loading model from: {}", model_path);
     let model = Arc::new(Mutex::new(EmbeddingModel::load(
